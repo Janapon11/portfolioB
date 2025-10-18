@@ -209,16 +209,37 @@ img {
 }
 .home__img {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: 40px;
+  top: 10px;                    
   width: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.home__blob {
-  fill: var(--first-color);
+
+
+.home__square {
+  width: 260px;
+  height: 260px;
+  background-color: transparent;
+  border: 5px solid var(--first-color);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
-.home__blob-img {
-  width: 360px;
+
+.home__square-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
 }
+
+
+
+
 
 /*BUTTONS*/
 .button {
@@ -307,20 +328,140 @@ img {
 }
 
 /* ===== WORK =====*/
+/* WORK SECTION - Chroma Grid Style */
+/* WORK SECTION */
 .work__container {
-  row-gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem 0;
+  justify-items: center;
 }
+
+/* Card wrapper for each project */
+.work__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Center content vertically */
+  gap: 0.7rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 16px;
+  padding: 1rem;
+  width: 280px; /* Uniform width */
+  height: 380px; /* Uniform height */
+  border: 8px solid rgba(255, 255, 255, 0.1); /* Thin 8px border */
+  box-sizing: border-box; /* Include padding and border in size */
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.work__card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-5px);
+}
+
+/* Project title above image */
+.work__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--first-color);
+  letter-spacing: 0.5px;
+  margin: 0;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.work__title:hover {
+  color: #fff;
+  text-shadow: 0 0 10px var(--first-color);
+}
+
+/* Image container */
 .work__img {
-  box-shadow: 0px 4px 25px rgba(14, 36, 49, 0.15);
-  border-radius: 0.5rem;
+  position: relative;
+  width: 100%;
+  height: 220px; /* Uniform height */
+  display: flex;
+  align-items: center; /* Center small images vertically */
+  justify-content: center; /* Center small images horizontally */
+  border-radius: 16px;
   overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  background: linear-gradient(135deg, #111, #333);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
+
 .work__img img {
-  transition: 1s;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Keep small images centered and scaled */
+  opacity: 0.9;
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
-.work__img img:hover {
-  transform: scale(1.1);
+
+/* Hover effect – smooth chroma glow + zoom */
+.work__img:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.1),
+              0 0 35px rgba(0, 255, 200, 0.15),
+              0 0 55px rgba(255, 0, 255, 0.1);
 }
+
+.work__img:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+/* Overlay for slide-up buttons */
+.work__overlay {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-direction: row;
+  transition: all 0.4s ease;
+  opacity: 0;
+}
+
+/* Buttons inside overlay */
+.work__btn {
+  padding: 0.5rem 1.2rem;
+  background-color: var(--first-color);
+  color: #fff;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.work__btn:hover {
+  background-color: #fff;
+  color: var(--first-color);
+  transform: translateY(-2px);
+}
+
+/* Slide-up animation on hover */
+.work__img:hover .work__overlay {
+  bottom: 0;
+  opacity: 1;
+}
+
+/* Section title alignment */
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: var(--first-color);
+  letter-spacing: 1px;
+}
+
+
 
 /* ===== CONTACT =====*/
 .contact__input {
